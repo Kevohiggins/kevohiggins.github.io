@@ -286,6 +286,33 @@ const SUPABASE_KEY = "sb_publishable_hNOt6I1hHff7rS-GL9sO1w_B3YNB1mA";
   });
 
   cargarComentarios();
-})();</script> </main> <footer role="contentinfo" aria-label="Pie de página"> <div class="footer-container"> <p><strong>Kevin O'Higgins</strong> - 2026</p> <nav aria-label="Contacto y navegación rápida"> <ul class="social-links"> <li><a href="https://t.me/KevOHiggins">Contactame en Telegram</a></li> <li><a href="/contactame#apoyame">Apoyame económicamente</a></li> <li><a href="#top">Volvé arriba</a></li> </ul> </nav> <p class="astro-credit"> <a href="https://astro.build">
+})();</script> </main> <footer role="contentinfo" aria-label="Pie de página"> <div class="footer-container"> <p><strong>Kevin O'Higgins</strong> - 2026</p> <nav aria-label="Contacto y navegación rápida"> <ul class="social-links"> <li><a href="https://t.me/KevOHiggins">Contactame en Telegram</a></li> <li><a href="/contactame#apoyame">Apoyame económicamente</a></li> <li> <button type="button" id="btn-compartir-pagina">Compartir esta página</button> <span id="estado-compartir-pagina" aria-live="polite" style="margin-left: 8px; font-size: 0.9em;"></span> </li> <li><a href="#top">Volvé arriba</a></li> </ul> </nav> <p class="astro-credit"> <a href="https://astro.build">
 Sitio creado con Astro
-</a> </p> </div> </footer> <script src="/scripts/main.js"></script></body> </html>
+</a> </p> </div> </footer> <script>
+  const btnCompartirPagina = document.getElementById('btn-compartir-pagina');
+  const estadoCompartirPagina = document.getElementById('estado-compartir-pagina');
+  if (btnCompartirPagina && estadoCompartirPagina) {
+    btnCompartirPagina.addEventListener('click', async () => {
+      const url = window.location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: document.title, url });
+        } catch (err) {
+          if (err && err.name !== 'AbortError') {
+            estadoCompartirPagina.textContent = 'No se pudo compartir.';
+          }
+        }
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        estadoCompartirPagina.textContent = 'Enlace copiado.';
+        setTimeout(() => {
+          estadoCompartirPagina.textContent = '';
+        }, 3000);
+      } catch {
+        estadoCompartirPagina.textContent = 'No se pudo copiar el enlace.';
+      }
+    });
+  }
+</script> <script src="/scripts/main.js"></script></body> </html>
