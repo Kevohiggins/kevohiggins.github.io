@@ -75,7 +75,7 @@ Sitio creado con Astro
   const estadoCompartirPagina = document.getElementById('estado-compartir-pagina');
   if (btnCompartirPagina && estadoCompartirPagina) {
     btnCompartirPagina.addEventListener('click', async () => {
-      const url = window.location.href;
+      const url = window.location.origin + window.location.pathname;
       if (navigator.share) {
         try {
           await navigator.share({ title: document.title, url });
