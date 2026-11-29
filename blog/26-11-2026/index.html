@@ -43,9 +43,36 @@ Menú ☰
 <p>Nunca me parecían lo suficientemente cómodos. Hubo una época, de hecho, cuando era por ahí un poco más neófito informáticamente hablando, en la que esquivaba los blogs como tal porque no entendía bien cómo navegarlos con el lector de pantallas.</p>
 <p>Ya sé que si invirtiera todas estas energías en agarrar la pala sería el laburante más productivo de Argentina. Ya lo sé. No sos la única persona que lo piensa, yo también estoy de acuerdo y no creas que no me gustaría poner a prueba esa teoría ah.</p>
 <p>Igual, no me atrevería a decir “el día X de cada semana voy a publicar” porque terminaría sintiéndolo como una obligación. Obligación no remunerada, además, que es peor.</p>
-<p>Todavía sigo tocando detalles acá y allá (como esconder el menú de guías en un desplegable para que la navegación no sea eterna), así que si ves algo raro o querés probar cómo anda la caja de comentarios, ya sabés dónde dejarme un mensaje.</p> </article> <section aria-labelledby="titulo-suscripcion" style="margin: 2rem 0; padding: 1.25rem; background-color: var(--quote-bg); border: 1px solid var(--border-color); border-radius: 6px;"> <h2 id="titulo-suscripcion" style="margin-top: 0; font-size: 1.15rem;">Recibí las nuevas entradas por correo</h2> <p style="margin: 0.4rem 0 1rem;">Si te interesa estar al tanto de mis delirios místicos anuales, ¡te invito a suscribirte!</p> <form action="https://api.follow.it/subscription-form/SEk0NFNHSlVpSHpoMFAyMmVvNmlxdUMzbTJVZ2dDaDdOdDY5Z3JOdmxkeU1SUjhzVVFaOUdUdzc3bkJUQTRPYlY3U21BWkd3TFJHd1IyVncxRzBrU3BuclhXN3k3UURTT3ozRy9ocEZja1JESEpreFY0QlQ0ZGJMRXd6bmFIcFd8cW80QmFxMXFlemFQdFB3dHJDU2ZDSnJzSHNheGxaVDJKb2l0Y09YNGRqUT0=/8" method="post" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;"> <label for="email-suscripcion" class="sr-only">Tu correo electrónico</label> <input id="email-suscripcion" type="email" name="email" required placeholder="Tu correo electrónico" style="flex: 1 1 220px; padding: 8px 10px; background-color: var(--bg-color); color: var(--text-color); border: 1px solid var(--border-color); border-radius: 4px;"> <button type="submit">Suscribirme</button> </form> <p style="margin: 0.75rem 0 0; font-size: 0.85rem;">
+<p>Todavía sigo tocando detalles acá y allá (como esconder el menú de guías en un desplegable para que la navegación no sea eterna), así que si ves algo raro o querés probar cómo anda la caja de comentarios, ya sabés dónde dejarme un mensaje.</p> <p> <button type="button" id="btn-compartir">Si te gustó, podés compartirlo</button> <span id="estado-compartir" aria-live="polite" style="margin-left: 8px; font-size: 0.9em;"></span> </p> </article> <section aria-labelledby="titulo-suscripcion" style="margin: 2rem 0; padding: 1.25rem; background-color: var(--quote-bg); border: 1px solid var(--border-color); border-radius: 6px;"> <h2 id="titulo-suscripcion" style="margin-top: 0; font-size: 1.15rem;">Recibí las nuevas entradas por correo</h2> <p style="margin: 0.4rem 0 1rem;">Si te interesa estar al tanto de mis delirios místicos anuales, ¡te invito a suscribirte!</p> <form action="https://api.follow.it/subscription-form/SEk0NFNHSlVpSHpoMFAyMmVvNmlxdUMzbTJVZ2dDaDdOdDY5Z3JOdmxkeU1SUjhzVVFaOUdUdzc3bkJUQTRPYlY3U21BWkd3TFJHd1IyVncxRzBrU3BuclhXN3k3UURTT3ozRy9ocEZja1JESEpreFY0QlQ0ZGJMRXd6bmFIcFd8cW80QmFxMXFlemFQdFB3dHJDU2ZDSnJzSHNheGxaVDJKb2l0Y09YNGRqUT0=/8" method="post" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;"> <label for="email-suscripcion" class="sr-only">Tu correo electrónico</label> <input id="email-suscripcion" type="email" name="email" required placeholder="Tu correo electrónico" style="flex: 1 1 220px; padding: 8px 10px; background-color: var(--bg-color); color: var(--text-color); border: 1px solid var(--border-color); border-radius: 4px;"> <button type="submit">Suscribirme</button> </form> <p style="margin: 0.75rem 0 0; font-size: 0.85rem;">
 También podés seguir el <a href="/rss.xml">feed RSS</a>.
-</p> </section> <p><a href="/blog">Volver al blog</a></p>  </article> <section id="comentarios-seccion" aria-labelledby="titulo-comentarios" style="margin-top: 40px; border-top: 2px solid var(--border-color); padding-top: 20px;"> <h2 id="titulo-comentarios">Comentarios</h2> <form id="form-comentario" style="display: flex; flex-direction: column; gap: 10px; max-width: 600px; margin-bottom: 30px;"> <input type="hidden" id="parent-id" value=""> <div id="respondiendo-a" hidden style="font-size: 0.9rem; color: var(--accent-color);">
+</p> </section> <p><a href="/blog">Volver al blog</a></p> <script>
+    const btnCompartir = document.getElementById('btn-compartir');
+    const estadoCompartir = document.getElementById('estado-compartir');
+    if (btnCompartir && estadoCompartir) {
+      btnCompartir.addEventListener('click', async () => {
+        const url = window.location.href;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: document.title, url });
+          } catch (err) {
+            if (err && err.name !== 'AbortError') {
+              estadoCompartir.textContent = 'No se pudo compartir.';
+            }
+          }
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(url);
+          estadoCompartir.textContent = 'Enlace copiado.';
+          setTimeout(() => {
+            estadoCompartir.textContent = '';
+          }, 3000);
+        } catch {
+          estadoCompartir.textContent = 'No se pudo copiar el enlace.';
+        }
+      });
+    }
+  </script>  </article> <section id="comentarios-seccion" aria-labelledby="titulo-comentarios" style="margin-top: 40px; border-top: 2px solid var(--border-color); padding-top: 20px;"> <h2 id="titulo-comentarios">Comentarios</h2> <form id="form-comentario" style="display: flex; flex-direction: column; gap: 10px; max-width: 600px; margin-bottom: 30px;"> <input type="hidden" id="parent-id" value=""> <div id="respondiendo-a" hidden style="font-size: 0.9rem; color: var(--accent-color);">
 Respondiendo a <strong id="nombre-padre"></strong> <button type="button" id="cancelar-respuesta" style="margin-left: 8px; font-size: 0.85rem;">Cancelar</button> </div> <div> <label for="autor-comentario">Nombre:</label><br> <input id="autor-comentario" type="text" required maxlength="60" placeholder="Tu nombre o apodo" style="width: 100%; padding: 8px; margin-top: 4px;"> </div> <div> <label for="texto-comentario">Comentario:</label><br> <textarea id="texto-comentario" rows="4" required maxlength="2000" placeholder="Escribí lo que quieras..." style="width: 100%; padding: 8px; margin-top: 4px;"></textarea> </div> <div> <button type="submit" id="btn-enviar-comentario">Publicar comentario</button> <span id="estado-comentario" style="margin-left: 10px; font-size: 0.9rem;"></span> </div> </form> <div id="lista-comentarios"> <p>Cargando comentarios...</p> </div> </section> <script>(function(){const postId = "26-11-2026";
 const SUPABASE_URL = "https://trytonoaxgyhgwtldcvs.supabase.co";
 const SUPABASE_KEY = "sb_publishable_hNOt6I1hHff7rS-GL9sO1w_B3YNB1mA";
@@ -278,6 +305,6 @@ const SUPABASE_KEY = "sb_publishable_hNOt6I1hHff7rS-GL9sO1w_B3YNB1mA";
   });
 
   cargarComentarios();
-})();</script> </main> <footer role="contentinfo" aria-label="Pie de página"> <div class="footer-container"> <p><strong>Kevin O'Higgins</strong> - 2026</p> <nav aria-label="Redes sociales y contacto rápido"> <ul class="social-links"> <li><a href="https://www.instagram.com/kev_ohiggins/">Instagram</a></li> <li><a href="https://x.com/Kevin_OHiggins">Twitter</a></li> <li><a href="https://www.facebook.com/profile.php?id=100009080325662">Facebook</a></li> <li><a href="/contactame">Contacto y Apoyo</a></li> </ul> </nav> <p class="astro-credit"> <a href="https://astro.build">
+})();</script> </main> <footer role="contentinfo" aria-label="Pie de página"> <div class="footer-container"> <p><strong>Kevin O'Higgins</strong> - 2026</p> <nav aria-label="Contacto y navegación rápida"> <ul class="social-links"> <li><a href="https://t.me/KevOHiggins">Contactame en Telegram</a></li> <li><a href="/contactame#apoyame">Apoyame económicamente</a></li> <li><a href="#top">Volvé arriba</a></li> </ul> </nav> <p class="astro-credit"> <a href="https://astro.build">
 Sitio creado con Astro
 </a> </p> </div> </footer> <script src="/scripts/main.js"></script></body> </html>
